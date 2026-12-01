@@ -1,0 +1,31 @@
+---
+layout: klimm
+permalink: /publications/
+title: "Publications"
+nav: publications
+updated_path: _publications
+---
+
+<h2>Publications</h2>
+
+{% if site.publications.size == 0 %}
+<p class="empty">No publications yet. They will be listed here as they are published.</p>
+{% endif %}
+
+<ol class="items" reversed>
+{% for item in site.publications reversed %}
+  <li>
+    <b>{{ item.title }}</b><br>
+    <span class="meta">{{ item.venue }} &middot; {{ item.date | date: "%Y" }}</span>
+    <div class="desc">{{ item.excerpt }}</div>
+  </li>
+{% endfor %}
+</ol>
+
+<h3>Acknowledged in</h3>
+<ul class="items">
+  <li>
+    <a href="https://www.sciencedirect.com/science/article/pii/S1618866723002078">Modelling the spread of tree pests and pathogens in urban forests</a>
+    <span class="meta">(from my summer 2021 research assistantship at the University of Cambridge)</span>
+  </li>
+</ul>

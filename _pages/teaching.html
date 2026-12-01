@@ -1,12 +1,19 @@
 ---
-layout: archive
-title: "Teaching"
+layout: klimm
 permalink: /teaching/
-author_profile: true
+title: "Teaching"
+nav: teaching
+updated_path: _teaching
 ---
 
-{% include base_path %}
+<h2>Teaching</h2>
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<ol class="items" reversed>
+{% for item in site.teaching reversed %}
+  <li>
+    <b>{{ item.title }}</b>, {{ item.type }}<br>
+    <span class="meta">{{ item.venue }}, {{ item.location }} &middot; {{ item.date | date: "%Y" }}</span>
+    <div class="desc">{{ item.content }}</div>
+  </li>
 {% endfor %}
+</ol>
