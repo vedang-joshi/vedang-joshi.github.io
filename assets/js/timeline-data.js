@@ -1,5 +1,8 @@
 // Data for the TimelineJS widget on the Bio page.
 // Edit this file to add or change timeline entries.
+// Ongoing entries end at the current month, so their bars extend to today.
+function nowDate() { return { year: new Date().getFullYear(), month: new Date().getMonth() + 1 }; }
+
 window.timelineData = {
   title: {
     text: {
@@ -66,6 +69,7 @@ window.timelineData = {
     },
     {
       start_date: { year: 2023 },
+      end_date: nowDate(),
       group: "Education",
       media: {
         url: "/images/kcl_logo.png",
@@ -79,6 +83,7 @@ window.timelineData = {
     },
     {
       start_date: { year: 2024, month: 9 },
+      end_date: nowDate(),
       group: "Employment",
       media: {
         url: "/images/Boeing_full_logo.png",
