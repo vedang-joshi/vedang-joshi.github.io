@@ -15,11 +15,10 @@
     <ul class="nav-tabs">
       <li{% if page.nav == "home" %} class="active"{% endif %}><a href="{{ site.baseurl }}/">Home</a></li>
       <li{% if page.nav == "bio" %} class="active"{% endif %}><a href="{{ site.baseurl }}/bio/">Bio</a></li>
-      <li><a href="{{ site.baseurl }}/publications/">Publications</a></li>
-      <li><a href="{{ site.baseurl }}/talks/">Talks</a></li>
-      <li><a href="{{ site.baseurl }}/teaching/">Teaching</a></li>
-      <li><a href="{{ site.baseurl }}/portfolio/">Projects</a></li>
-      <li><a href="{{ site.baseurl }}/cv/">CV</a></li>
+      <li{% if page.nav == "publications" %} class="active"{% endif %}><a href="{{ site.baseurl }}/publications/">Publications</a></li>
+      <li{% if page.nav == "talks" %} class="active"{% endif %}><a href="{{ site.baseurl }}/talks/">Talks</a></li>
+      <li{% if page.nav == "teaching" %} class="active"{% endif %}><a href="{{ site.baseurl }}/teaching/">Teaching</a></li>
+      <li{% if page.nav == "projects" %} class="active"{% endif %}><a href="{{ site.baseurl }}/portfolio/">Projects</a></li>
     </ul>
     <div class="social">
       <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn">LinkedIn</a>
@@ -33,7 +32,34 @@
 </section>
 
 <footer class="container">
-  <p>&copy; 2026 Vedang Joshi</p>
+  <div class="footer-row">
+    <p>
+      &copy; {{ site.time | date: "%Y" }} Vedang Joshi<br>
+      <i id="last-updated" data-repo="{{ site.repository }}" data-path="{{ page.path }}" data-extra="{{ page.updated_path }}">Last updated {{ site.time | date: "%-d %B %Y" }}.</i>
+    </p>
+  </div>
 </footer>
+
+<script>
+  // Replaces the build date with the date of the latest GitHub commit that touched this page
+  // (and, for list pages, the collection folder). Keeps the build date if the lookup fails.
+  (function () {
+    var el = document.getElementById('last-updated');
+    if (!el || !el.dataset.repo) return;
+    var paths = [el.dataset.path, el.dataset.extra].filter(Boolean);
+    function latest(p) {
+      return fetch('https://api.github.com/repos/' + el.dataset.repo + '/commits?per_page=1&path=' + encodeURIComponent(p))
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (j) { return j && j[0] ? new Date(j[0].commit.committer.date) : null; })
+        .catch(function () { return null; });
+    }
+    Promise.all(paths.map(latest)).then(function (ds) {
+      ds = ds.filter(Boolean);
+      if (!ds.length) return;
+      var d = new Date(Math.max.apply(null, ds));
+      el.textContent = 'Last updated ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    });
+  })();
+</script>
 </body>
 </html>
