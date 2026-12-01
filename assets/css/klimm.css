@@ -72,7 +72,8 @@ header.container { padding-top: 20px; padding-bottom: 20px; }
   cursor: default;
 }
 
-.social a { margin-left: 12px; font-size: 14px; }
+.social a { margin-left: 12px; font-size: 14px; display: inline-block; vertical-align: middle; line-height: 0; }
+.social svg { display: block; }
 
 /* Content */
 section.container { padding-top: 10px; padding-bottom: 20px; }
