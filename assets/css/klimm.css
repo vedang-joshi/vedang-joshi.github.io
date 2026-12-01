@@ -118,6 +118,22 @@ footer.container {
   margin-top: 20px;
 }
 
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer-row p { margin: 0; }
+
+/* List pages (Publications, Talks, Teaching, Projects) */
+h3 { font-size: 22px; font-weight: 400; margin: 25px 0 12px; }
+ol.items, ul.items { padding-left: 40px; }
+ol.items li, ul.items li { margin-bottom: 14px; }
+.items .meta { color: #666; font-size: 14px; }
+.items .desc p { margin: 4px 0 0; }
+.empty { color: #666; }
+
 @media (max-width: 768px) {
   .cols { flex-direction: column; }
   .col-side { width: 100%; max-width: 280px; }
@@ -125,3 +141,4 @@ footer.container {
   .entry .logo { justify-content: flex-start; }
   .social { margin-left: 0; }
 }
+
